@@ -69,13 +69,13 @@ export async function initRouter(){
     })
 }
 
-function spawnHeaderAndLogoutButton(){//--
+function spawnHeaderAndLogoutButton(){
     const appContainer = document.getElementById("app")
     appContainer.prepend(spawnHeader())
     const container = document.createElement("div")
     container.classList.add("buttonContainer")
     container.append(spawnLogoutButton())
-    document.querySelector(".header").append(container)//-> 
+    document.querySelector(".header").append(container) 
 
     getMethod("/api/isAdmin").then(res => {
         if(!res) return 
@@ -87,7 +87,7 @@ function spawnHeaderAndLogoutButton(){//--
     })
 }
 
-async function isAuth(){//-> (?) !!!
+async function isAuth(){
     return fetch("/api/isAuth", {
         method: "POST",
         credentials: "include"

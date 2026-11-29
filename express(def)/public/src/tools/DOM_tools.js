@@ -56,12 +56,14 @@ export function spawnSearchBox(func){
     return searchBox
 }
 
-export function spawnNav(func){ 
-    const navContainer = document.querySelector(".navContainer")
+export function spawnNav(func, containerName = ""){ 
+    const navContainer = document.querySelector(`.${containerName}navContainer`)
+    console.log(navContainer)
     if(navContainer) navContainer.innerHTML = ""
     else return 
 
-    const currentPage = parseInt(localStorage.getItem("pageNumber"))
+    const currentPage = parseInt(localStorage.getItem(`${containerName}pageNumber`))
+    console.log(currentPage)
 
     if(currentPage > 1){
         if(currentPage > 2) {
@@ -72,7 +74,8 @@ export function spawnNav(func){
     }
     navContainer.append(createEl("p", currentPage, "currentPage"))
 
-    const maxPage = parseInt(localStorage.getItem("maxPageNumber"))
+    const maxPage = parseInt(localStorage.getItem(`${containerName}maxPageNumber`))
+    console.log(maxPage)
     if(currentPage+1 < maxPage){
         navContainer.append(createEl("button", currentPage+1, "navButton"))
     }
@@ -82,11 +85,11 @@ export function spawnNav(func){
         navContainer.append(createEl("button", maxPage, "navButton"))
     }
 
-    const navButtons = document.querySelectorAll(".navButton")
+    const navButtons = navContainer.querySelectorAll(".navButton")
     for (const el of navButtons) {
         el.addEventListener("click", () => {
-            localStorage.setItem("pageNumber", parseInt(el.textContent))
-            spawnNav(func)
+            localStorage.setItem(`${containerName}pageNumber`, parseInt(el.textContent))
+            spawnNav(func, containerName)
             func()
         })
     }

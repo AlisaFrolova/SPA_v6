@@ -64,7 +64,7 @@ app.get('/write', async (req, res) => {
     console.log(users, " writing")
     await fs.writeFile(FILE_PATH, JSON.stringify(users, null, 2), 'utf-8');
 
-    return res.status(201)
+    return res.sendStatus(201)
     } catch (error) {
        console.error(error);
        return res.status(500).json({ error: 'Error while writing file' });
@@ -96,10 +96,10 @@ function isValidCredentials(value){
 app.post('/api/login', async (req, res) => { 
   const { username, password } = req.body
   const user = await findUser(username)
-  if (!user) return res.status(401).json({ message: 'Invalid credentials' })
+  if (!user) return res.status(400).json({ message: 'Invalid credentials' })
 
   const match = await bcrypt.compare(password, user.password);
-  if (!match) return res.status(401).json({ message: 'Invalid credentials' })
+  if (!match) return res.status(400).json({ message: 'Invalid credentials' })
 
   const id = user.id
  
@@ -135,10 +135,10 @@ app.post('/api/clear', (req, res) => {
 function authMiddleware(req, res, next) { 
   const authHeader = req.headers['authorization']
   const token = authHeader && authHeader.split(' ')[1]
-  if (!token) return res.sendStatus(401).json({ message: "No access token" })
+  if (!token) return res.status(401).json({ message: "No access token" })
  
   jwt.verify(token, ACCESS_SECRET, (err, user) => {
-    if (err) return res.status(400).json({message:"Invalid token"})
+    if (err) return res.status(401).json({message:"Invalid token"})
     req.user = user
     next()
   })
@@ -150,7 +150,7 @@ app.post("/api/refresh", (req,res) => {
   if(!refreshToken) return res.status(401).json({message:"No refresh token"})
   
   jwt.verify(refreshToken, REFRESH_SECRET, (err, user) => {
-    if(err) return res.status(403).json({message:"Invalid refresh token"})
+    if(err) return res.status(401).json({message:"Invalid refresh token"})
 
     const newAccessToken = jwt.sign(
       { id: user.id },
@@ -166,7 +166,7 @@ app.post("/api/isAuth", (req, res) => {
     if(!refreshToken) return res.status(401).json({message:"No refresh token"})
     
     jwt.verify(refreshToken, REFRESH_SECRET, (err) => {
-    if(err) return res.status(403).json({message:"Invalid refresh token"})
+    if(err) return res.status(401).json({message:"Invalid refresh token"})
       else return res.sendStatus(200)
     })
 })
@@ -223,7 +223,7 @@ app.get("/api/userId", authMiddleware, (req,res) => {
 
 app.post("/api/deleteUser", authMiddleware, validationMiddleware, async (req, res) => {
   const isDeleted = await deleteUser(req.body.id)
-  if(!isDeleted) return res.status(500).json({message: "User was not deleted"})
+  if(!isDeleted) return res.status(400).json({message: "User was not deleted"})
   return res.status(200).json({message: "User was deleted"})
 })
 
@@ -233,7 +233,7 @@ app.post("/api/updateUser", authMiddleware, validationMiddleware, async (req, re
 
   const isUpdated = await updateUser({id: id, newUsername: newUsername, newBio: newBio}) 
   if(isUpdated) return res.status(200).json({message: "User was updated"})
-  else return res.status(500).json({message: "User was not updated"})
+  else return res.status(400).json({message: "User was not updated"})
 })
 
 app.post("/api/updatePass", authMiddleware, validationMiddleware, async (req,res) => {
@@ -245,7 +245,7 @@ app.post("/api/updatePass", authMiddleware, validationMiddleware, async (req,res
  
   const isUpdated = await updatePass(id, newPassword, password)
   if(isUpdated) return res.status(200).json({message: "Password was changed"})
-    else return res.status(403).json({message: "Password was not changed"})
+    else return res.status(400).json({message: "Password was not changed"})
 })
 
 
@@ -259,7 +259,7 @@ function isValidData(data){
 
 app.get("/api/posts", authMiddleware, async (req, res) => {
   const posts = await getPosts()
-  if(!posts) return res.status(500).json({message:"no posts"}) //^^
+  if(!posts) return res.status(404).json({message:"no posts"})
 
   return res.json(posts)
 })
@@ -269,7 +269,7 @@ app.post("/api/addPost", authMiddleware, async (req, res) => {
   if(!isValidData(title) || !isValidData(description)) return res.status(400).json({message: "Invalid data"})
   const isAdded = await addPost({authorId: authorId, title: title, description: description, date: date})
   if(isAdded) return res.status(200).json({message: "Post was added"})
-    else return res.status(403).json({message: "Post was not added"})
+    else return res.status(400).json({message: "Post was not added"})
 })
 
 app.post("/api/deletePost", authMiddleware, validationMiddleware, async (req,res) => {
@@ -282,16 +282,16 @@ app.post("/api/updatePost", authMiddleware, async (req,res) => {
   const { authorId, title, description, id } = req.body 
   if(!isValidData(title) || !isValidData(description)) return res.status(400).json({message: "Invalid data"})
   
-  const isUpdated = await updatePost(title, description, authorId, id)//! add some validation
+  const isUpdated = await updatePost(title, description, authorId, id)
   if(isUpdated) return res.status(200).json({message: "Post was updated"})
-    else return res.status(403).json({message: "Post was not updated"})
+    else return res.status(400).json({message: "Post was not updated"})
 })
 
 app.post("/api/starPost", authMiddleware, async (req,res) => {
   const { postID, id, stars} = req.body
   const isStarred = await starPost(postID, id, stars)
   if(isStarred) return res.status(200).json({message:"Post stars were updated"})
-    else return res.status(403).json({message: "Post stars were not updated"})
+    else return res.status(400).json({message: "Post stars were not updated"})
 })
 
 app.post("/api/comment", authMiddleware, async(req,res) =>{
@@ -300,12 +300,12 @@ app.post("/api/comment", authMiddleware, async(req,res) =>{
 
   const isAdded = await addComment(postID, authorId, date, text)
   if(isAdded) return res.status(200).json({message: "Comment was added"})
-    else return res.status(403).json({message: "Comment was not added"})
+    else return res.status(400).json({message: "Comment was not added"})
 })
 
 app.post("/api/deleteComment", authMiddleware, validationMiddleware, async  (req, res) => {
   const { commentID, postID } = req.body
   const isDeleted = await deleteComment(commentID, postID)
   if(isDeleted) return res.status(200).json({message: "Comment was deleted"})
-  else return res.status(403).json({message:"Comment was not deleted"})
+  else return res.status(400).json({message:"Comment was not deleted"})
 })

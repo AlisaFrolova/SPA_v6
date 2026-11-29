@@ -640,7 +640,7 @@
 .searchLabel{
     font-size: 2rem;
 }
-.navContainer{
+.navContainer, .admin_navContainer{
     display: flex;
     gap: 8px;
     padding: 8px;
@@ -665,7 +665,7 @@
 .navButton:hover{
     background-color: rgba(46, 58, 146, 0.28);
 }
-.navContainer > .currentPage{
+.navContainer > .currentPage, .admin_navContainer > .currentPage{
     background-color: #2E3A92;
 }
 
@@ -851,6 +851,7 @@
     font-size: 1.5rem;
     border-left: 4px solid rgb(190, 201, 223);
     padding: 15px;
+    height: fit-content;
 }
 .commentText{
     font-weight: 200;

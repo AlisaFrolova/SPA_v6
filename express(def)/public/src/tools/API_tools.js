@@ -12,23 +12,22 @@ export function postMethod(data, path, isRefreshed = false){
                 fetch("/write", { method: 'GET', headers: { 'Content-Type': 'application/json' }})
                 return true
             }else{
-                if(res.status === 404 || res.status === 400){
-                    return false
-                }else{
-                    return checkToken(isRefreshed, () => {return postMethod(data, path, true)})
-                }
+                return checkToken(isRefreshed, res.status, () => {return postMethod(data, path, true)})
             }
         })
 }
-export function checkToken(status, func){ //!!!do NOT logout everywhere
-    if(status){
-        logout()
-        return false
-    }else {
-        return tokenData.refreshAccessToken().then(() => {
-            return func()
-        })
-    }
+export function checkToken(tokenStatus, resStatus, func){
+    console.log("401 401 401")
+    if(resStatus === 401){
+        if(tokenStatus){
+            logout()
+            return false
+        }else {
+            return tokenData.refreshAccessToken().then(() => {
+                return func()
+            })
+        }
+    }else{return false}
 }
 export function getMethod(path, isRefreshed = false){
         return fetch(path, {   
@@ -41,7 +40,7 @@ export function getMethod(path, isRefreshed = false){
                     return data
                 })
             }else{
-                return checkToken(isRefreshed, () => {return getMethod(path, true)})
+                return checkToken(isRefreshed, res.status, () => {return getMethod(path, true)})
             }
         })
 }
@@ -58,7 +57,7 @@ export function getUser(id, isRefreshed = false){
                     return data
                 })
             }else{
-                return checkToken(isRefreshed, () => {return getUser(id, true)})
+                return checkToken(isRefreshed, response.status, () => {return getUser(id, true)})
             }
         })
 }

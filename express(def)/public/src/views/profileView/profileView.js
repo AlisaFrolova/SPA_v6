@@ -16,10 +16,10 @@ function getUserByUsername(username, section, isRefreshed = false){
                         section.append(spawnProfile(user.id))
                     })
                 }else{
-                    if(res.status === 404){
-                        section.append(createEl("p", "User was not found", "errorText"))
+                    if(res.status === 401){
+                        checkToken(isRefreshed, res.status, () => {return getUserByUsername(username, section, true)})
                     }else{
-                        checkToken(isRefreshed, () => {return getUserByUsername(username, section, true)})
+                        section.append(createEl("p", "User was not found", "errorText"))
                     }
                 }
             })

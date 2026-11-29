@@ -38,27 +38,31 @@ function createFullUserCard(userInfo){
         const postsJSON = JSON.stringify(userInfo.posts)
         localStorage.setItem("posts", postsJSON)
 
-        localStorage.setItem("pageNumber", 1)
-        localStorage.setItem("maxPageNumber", Math.ceil(userInfo.posts.length/1))
+        localStorage.setItem("admin_pageNumber", 1)
+        localStorage.setItem("admin_maxPageNumber", Math.ceil(userInfo.posts.length/1))
                         
-        spawnPosts(userInfo.id, postsContainer, 1)
-        const post = postsContainer.firstElementChild
-        deleteMarks(post)
+        getPost(userInfo, postsContainer)
 
-        const navigation = createEl("div", "", "navContainer")
+        const navigation = createEl("div", "", "admin_navContainer")
         container.append(navigation)
         spawnNav(() => {
-            spawnPosts(userInfo.id, postsContainer, 1)
-            deleteMarks(post)
-        })
+            getPost(userInfo, postsContainer)
+        }, "admin_")
     }
 }
-function deleteMarks(post){
+function getPost(userInfo, container){
+    spawnPosts(userInfo.id, container, 1, "admin_")
+    let post = container.firstElementChild
+    if(!post) return 
+
     const postMark = post.querySelector(".postMark")
     if(postMark) postMark.remove()
     const updateLink = post.querySelector(".link")
     if(updateLink) updateLink.remove()
+
     post.querySelector(".deletePostButton").addEventListener("click", () => {
-        //
+        console.log("deleteddddd")
+        const maxPageNumber = parseInt(localStorage.getItem("admin_maxPageNumber"))
+        localStorage.setItem("admin_maxPageNumber", maxPageNumber-1)
     })
 }

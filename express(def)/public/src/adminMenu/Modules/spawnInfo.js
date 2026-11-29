@@ -34,7 +34,7 @@ function getUsers(section, isRefreshed = false){
                         }
                     })
                 }else{
-                    checkToken(isRefreshed, () => {return getUsers(section, true)})
+                    checkToken(isRefreshed, res.status, () => {return getUsers(section, true)})
                 }
             })
 }

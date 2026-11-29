@@ -60,10 +60,11 @@ export function spawnUpdateAndDeleteButtons(postID, postCard){
         deleteButton.addEventListener("click", () => {
             postMethod({postID: postID, id: userId.id}, "/api/deletePost").then(res => {
                 if(res){
+                    console.log("deleted")
                     postCard.remove()
                 }else{
                     const message = createEl("p", "", "message")
-                    message.textContent = "Post wasn't deleted, smth went wrong"
+                    message.textContent = "Post wasn't deleted"
                     postCard.append(message)
                 }
             })

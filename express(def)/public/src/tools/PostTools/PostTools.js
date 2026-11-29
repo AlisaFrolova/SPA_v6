@@ -20,16 +20,16 @@ export function getPosts(isRefreshed = false){
                     
                     return true})
             }else{
-                return checkToken(isRefreshed, () => {return getPosts(true)})
+                return checkToken(isRefreshed, res.status, () => {return getPosts(true)})
             }
         })
 }
 
-export function spawnPosts(userId, container, numberOfPosts){
+export function spawnPosts(userId, container, numberOfPosts, name = ""){
     container.innerHTML = "" 
     let posts= getValueFromLocalStorage("posts")
 
-    let endIndex = numberOfPosts*parseInt(localStorage.getItem("pageNumber"))
+    let endIndex = numberOfPosts*parseInt(localStorage.getItem(`${name}pageNumber`))
     let startIndex = endIndex-numberOfPosts
     if(endIndex > posts.length) {
         endIndex = posts.length
