@@ -792,6 +792,8 @@
     padding: 50px;
     width: 100%;
     gap: 10px;
+    position: relative;
+    padding-top: 10px;
 }
 .postMark{
     border: 0.0667px solid rgb(35, 43, 59);

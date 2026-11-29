@@ -44,7 +44,7 @@ export function spawnPosts(userId, container, numberOfPosts, name = ""){
 export function createPost(id, post){
     const postCard = createEl("div", "", "post")
 
-    if(id === post.authorId) spawnUpdateAndDeleteButtons(post.id, postCard)
+    if(parseInt(id.id) === parseInt(post.authorId)) spawnUpdateAndDeleteButtons(post.id, postCard)
 
     postCard.append(createEl("h2", post.title, "postTitle"))
 

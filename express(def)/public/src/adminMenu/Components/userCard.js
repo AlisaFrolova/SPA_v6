@@ -51,8 +51,9 @@ function createFullUserCard(userInfo){
     }
 }
 function getPost(userInfo, container){
-    spawnPosts(userInfo.id, container, 1, "admin_")
+    spawnPosts(userInfo, container, 1, "admin_")
     let post = container.firstElementChild
+    console.log(post)
     if(!post) return 
 
     const postMark = post.querySelector(".postMark")
@@ -60,8 +61,9 @@ function getPost(userInfo, container){
     const updateLink = post.querySelector(".link")
     if(updateLink) updateLink.remove()
 
-    post.querySelector(".deletePostButton").addEventListener("click", () => {
-        console.log("deleteddddd")
+    const deleteButton = post.querySelector(".deletePostButton")
+    if(!deleteButton) return
+    deleteButton.addEventListener("click", () => {
         const maxPageNumber = parseInt(localStorage.getItem("admin_maxPageNumber"))
         localStorage.setItem("admin_maxPageNumber", maxPageNumber-1)
     })

@@ -9,7 +9,8 @@
       "267472",
       "346347",
       "707823",
-      "131501"
+      "131501",
+      "302465"
     ],
     "posts": [
       {
@@ -19,7 +20,7 @@
         "date": "2026-11-21 ",
         "author": "wra1th",
         "id": "346347",
-        "stars": 3,
+        "stars": 4,
         "comments": [
           {
             "author": "wra1th",
@@ -42,15 +43,6 @@
         ]
       }
     ]
-  },
-  {
-    "username": "wra11tthh",
-    "id": "65545760",
-    "password": "$2b$10$Ma.9rRib0Wj7K8/jm0Gh6u6OR.QtmwSxHqy5kchD1jFHq.g6mhuMK",
-    "bio": "blablabla",
-    "role": "user",
-    "starredPosts": [],
-    "posts": []
   },
   {
     "username": "appbreaker",
@@ -76,7 +68,7 @@
         "date": "2026-11-29 ",
         "author": "appbreaker",
         "id": "302465",
-        "stars": 0,
+        "stars": 1,
         "comments": []
       }
     ]
@@ -110,6 +102,26 @@
     "bio": "No bio yet...",
     "role": "user",
     "starredPosts": [],
+    "posts": []
+  },
+  {
+    "username": "wra11tthh",
+    "id": "42843551",
+    "password": "$2b$10$WWdAOQ8vpvNCIVp9k0WuZeRG.Tr5ziTAaNSO.6rtYBJSzrBNyhbES",
+    "bio": "No bio yet...",
+    "role": "user",
+    "starredPosts": [],
+    "posts": []
+  },
+  {
+    "username": "blablabla",
+    "id": "21683600",
+    "password": "$2b$10$h6oOHDJnRZ52AIcXNH8ALu3CIWjS0TewQvVUwpr9MYO5kfGzMbdNW",
+    "bio": "------",
+    "role": "user",
+    "starredPosts": [
+      "346347"
+    ],
     "posts": []
   }
 ]

@@ -58,12 +58,10 @@ export function spawnSearchBox(func){
 
 export function spawnNav(func, containerName = ""){ 
     const navContainer = document.querySelector(`.${containerName}navContainer`)
-    console.log(navContainer)
     if(navContainer) navContainer.innerHTML = ""
     else return 
 
     const currentPage = parseInt(localStorage.getItem(`${containerName}pageNumber`))
-    console.log(currentPage)
 
     if(currentPage > 1){
         if(currentPage > 2) {
@@ -75,7 +73,6 @@ export function spawnNav(func, containerName = ""){
     navContainer.append(createEl("p", currentPage, "currentPage"))
 
     const maxPage = parseInt(localStorage.getItem(`${containerName}maxPageNumber`))
-    console.log(maxPage)
     if(currentPage+1 < maxPage){
         navContainer.append(createEl("button", currentPage+1, "navButton"))
     }

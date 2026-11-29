@@ -80,7 +80,8 @@ export function spawnPost(post){
 
     getMethod("/api/userId").then(userId => {
         const postContainer = createEl("div", "", "postContainer")
-        if(userId.id === post.authorId) spawnUpdateAndDeleteButtons(post.id, postContainer)
+        console.log(userId.id, post.authorId)
+        if(parseInt(userId.id) === parseInt(post.authorId)) spawnUpdateAndDeleteButtons(post.id, postContainer)
 
         const infoContainer = createEl("div", "", "postInfoContainer")
         infoContainer.append(createInfoText("User", post.author))

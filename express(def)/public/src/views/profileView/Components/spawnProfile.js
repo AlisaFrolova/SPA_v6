@@ -21,7 +21,7 @@ export default function spawnProfile(id){
         getMethod("/api/userId").then(res => {
             if(user.posts.length > 0){
                 for (const post of user.posts) {
-                    postsContainer.append(createPost(res.id, post))
+                    postsContainer.append(createPost(res, post))
                 }
                 const postsJSON = JSON.stringify(user.posts)
                 localStorage.setItem("posts", postsJSON)
