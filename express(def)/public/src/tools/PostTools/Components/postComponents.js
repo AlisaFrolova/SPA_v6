@@ -1,5 +1,5 @@
 import { getValueFromLocalStorage } from "../../DataTools.js"
-import { createEl, createLink } from "../../DOM_tools.js"
+import { createEl, createLink, spawnMessage } from "../../DOM_tools.js"
 import { postMethod, getMethod, getUser } from "../../API_tools.js"
 import spawnCommentsSection from "./commentsSection.js"
 
@@ -60,12 +60,9 @@ export function spawnUpdateAndDeleteButtons(postID, postCard){
         deleteButton.addEventListener("click", () => {
             postMethod({postID: postID, id: userId.id}, "/api/deletePost").then(res => {
                 if(res){
-                    console.log("deleted")
                     postCard.remove()
                 }else{
-                    const message = createEl("p", "", "message")
-                    message.textContent = "Post wasn't deleted"
-                    postCard.append(message)
+                    spawnMessage(postCard, "Post wasn't deleted")
                 }
             })
         })
@@ -80,7 +77,6 @@ export function spawnPost(post){
 
     getMethod("/api/userId").then(userId => {
         const postContainer = createEl("div", "", "postContainer")
-        console.log(userId.id, post.authorId)
         if(parseInt(userId.id) === parseInt(post.authorId)) spawnUpdateAndDeleteButtons(post.id, postContainer)
 
         const infoContainer = createEl("div", "", "postInfoContainer")

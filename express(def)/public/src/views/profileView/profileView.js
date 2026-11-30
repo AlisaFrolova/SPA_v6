@@ -1,6 +1,6 @@
 import spawnProfile from "./Components/spawnProfile.js"
 import { logout } from "../../tools/authTools.js"
-import { createEl, spawnSearchBox, createLink } from "../../tools/DOM_tools.js"
+import { createEl, spawnSearchBox, createLink, spawnMessage } from "../../tools/DOM_tools.js"
 import { postMethod, getMethod, checkToken } from "../../tools/API_tools.js"
 import tokenData from "../../tokenModule.js"
 
@@ -61,8 +61,7 @@ export default function profileView(){
             postMethod({id: id}, "/api/deleteUser").then(res => {
                 if(res){ logout() }
                 else{
-                    const errorMessage = createEl("p", "User was not deleted", "errorText")
-                    container.append(errorMessage)
+                    spawnMessage(container, "User wasn't deleted")
                 }
             })
         })

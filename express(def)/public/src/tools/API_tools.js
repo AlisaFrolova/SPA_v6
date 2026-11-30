@@ -17,7 +17,6 @@ export function postMethod(data, path, isRefreshed = false){
         })
 }
 export function checkToken(tokenStatus, resStatus, func){
-    console.log("401 401 401")
     if(resStatus === 401){
         if(tokenStatus){
             logout()

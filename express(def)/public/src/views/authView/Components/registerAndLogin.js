@@ -1,21 +1,18 @@
 import tokenData from "../../../tokenModule.js"
 
 export function register(userData){
-    fetch("/api/register", {   
+    return fetch("/api/register", {   
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(userData)
         }).then(response => {
             if(response.status === 200){
-                response.json().then(() => {
+                console.log(response.status)
+                return response.json().then(() => {
                     if(login(userData)){
-                        fetch("/write", { method: 'GET', headers: { 'Content-Type': 'application/json' }}).then(() => {
-                            console.log("fucking blablabla")
-                        })
-
-                    }
-
-                    return true
+                        fetch("/write", { method: 'GET', headers: { 'Content-Type': 'application/json' }}).then(() => {})
+                        return true
+                    }else return false
                 })
             }else{
                 return false
@@ -29,11 +26,11 @@ export function login(userData){
         body: JSON.stringify(userData)
         }).then(response => {
             if(response.status === 200){
-                response.json().then(data => tokenData.setAccessToken(data.accessToken))
+                return response.json().then(data => tokenData.setAccessToken(data.accessToken))
                 .then(() => {
-                window.location.replace("/")
+                    window.location.replace("/")
+                    return true
                 })
-                return true
             }else{
                 return false
             }

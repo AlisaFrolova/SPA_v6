@@ -1,7 +1,7 @@
-import { createEl, createInputBlock } from "../../../tools/DOM_tools.js"
+import { createEl, createInputBlock, spawnMessage } from "../../../tools/DOM_tools.js"
 import { postMethod } from "../../../tools/API_tools.js"
 
-export default function updatePassSection(){//! ^^ almost the same as the Update Profile, -> (?)
+export default function updatePassSection(){
     const section = createEl("section", "", "updateSection")
     
     section.append(createEl("h1", "Update Password", "header"))
@@ -21,21 +21,18 @@ export default function updatePassSection(){//! ^^ almost the same as the Update
                 newPassword: newPassword,
                 id: localStorage.getItem("userId")
             }
-
+            
             postMethod(userData, "/api/updatePass").then(res => {
-                const message = createEl("p", "", "message")
                 if(res){
                     document.querySelector(".passwordInput").value = ""
                     document.querySelector(".newPasswordInput").value = ""
-                    message.textContent = "Password was updated!"
+                    spawnMessage(section, "Password was updated!")
                 }else{
-                    message.textContent = "Password was not updated!"
+                    spawnMessage(section, "Password wasn't updated!")
                 }
-                section.append(message)
-                setTimeout(() => {message.remove()}, 5000)
             })
         }else{
-            //blablabla
+            spawnMessage(section, "Invalid")
         }
     })
     inputContainer.append(submitButton)

@@ -1,7 +1,7 @@
 import { register } from "../Components/registerAndLogin.js"
 import { login } from "../Components/registerAndLogin.js"
 import createInputBlock from "../Components/createInputBlock.js"
-import { createEl } from "../../../tools/DOM_tools.js"
+import { createEl, spawnMessage } from "../../../tools/DOM_tools.js"
 
 export default function spawnForm(){
     const formContainer = createEl("section", "", "formContainer")
@@ -35,9 +35,6 @@ export default function spawnForm(){
     const submitButton = createEl("button", "Submit", "button")
     form.append(submitButton)
 
-    const messageContainer = createEl("div", "", "messageContainer")
-    messageContainer.append(createEl("p", "Invalid enter", "messageText"))
-
     submitButton.addEventListener("click", () => { 
         const username = document.getElementById("LoginId").value
         const password = document.getElementById("PasswordId").value
@@ -48,17 +45,18 @@ export default function spawnForm(){
         }
 
         if(isLogin){
-            if(!login(userData)){
-                form.append(messageContainer)
-                setTimeout(() => {messageContainer.remove()}, 5000)
-            }
+            login(userData).then(res => {
+                if(!res){      
+                    spawnMessage(form, "Invalid enter")
+                }
+            })
         }else{
-            if(!register(userData)){ 
-                form.append(messageContainer)
-                setTimeout(() => {messageContainer.remove()}, 5000)
-            }
+            register(userData).then(res => {
+                if(!res){ 
+                    spawnMessage(form, "Invalid enter")
+                }
+            })
         } 
-        event.preventDefault()
     })
 
     formContainer.prepend(createEl("div", "", "logo"))

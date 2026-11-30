@@ -1,4 +1,4 @@
-import { createEl, createInputBlock } from "../../../tools/DOM_tools.js"
+import { createEl, createInputBlock, spawnMessage } from "../../../tools/DOM_tools.js"
 import { postMethod } from "../../../tools/API_tools.js"
 
 export default function updateProfileSection(){
@@ -22,16 +22,13 @@ export default function updateProfileSection(){
         }
 
         postMethod(userData, "/api/updateUser").then(res => {
-            const message = createEl("p", "", "message")
             if(res){
                 document.querySelector(".usernameInput").value = ""
                 document.querySelector(".bioInput").value = ""
-                message.textContent = "User was updated!"
+                spawnMessage(section, "User was updated!")
             }else{
-                message.textContent = "User was not updated!"
+                spawnMessage(section, "User wasn't updated!")
             }
-            section.append(message)
-            setTimeout(() => {message.remove()}, 5000)
         })
  })
  inputContainer.append(submitButton)

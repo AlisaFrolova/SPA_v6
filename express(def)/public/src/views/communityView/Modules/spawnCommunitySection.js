@@ -1,6 +1,7 @@
 import { getPosts, spawnPosts } from "../../../tools/PostTools/PostTools.js"
 import { createEl, spawnNav } from "../../../tools/DOM_tools.js"
 import { getMethod } from "../../../tools/API_tools.js"
+import spawnSortBox from "../Components/spawnSortBox.js"
 
 export default function spawnCommunitySection(){
     const cardsContainer = createEl("section", "", "postsContainer")
@@ -18,11 +19,10 @@ export default function spawnCommunitySection(){
                 cardsContainer.after(navigation)
                 spawnNav(() => {spawnPosts(userId, cardsContainer, 5)})
             })
-            
+            cardsContainer.before(spawnSortBox())
         }else{
             cardsContainer.append(createEl("p", "No posts yet ...", "errorText"))
         }
     })
-
     return cardsContainer
 }

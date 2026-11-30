@@ -114,9 +114,9 @@ export function createInputBlock(type, labelText){
     return inputContainer
 }
 
-export function spawnErrorMessage(container){
+export function spawnMessage(container, message){
     const messageContainer = createEl("div", "", "messageContainer")
-    messageContainer.append(createEl("p", "Invalid enter", "messageText"))
-    setTimeout(() => {messageContainer.remove()}, 6000)
+    messageContainer.append(createEl("p", message, "messageText"))
+    setTimeout(() => {messageContainer.remove()}, 5000)
     container.append(messageContainer)
 }

@@ -1,4 +1,4 @@
-import { createEl, createInputBlock } from "../../../tools/DOM_tools.js"
+import { createEl, createInputBlock, spawnMessage } from "../../../tools/DOM_tools.js"
 import { getMethod } from "../../../tools/API_tools.js"
 
 export default function spawnInputBox(func){ 
@@ -22,20 +22,17 @@ export default function spawnInputBox(func){
                 }
 
                 func(post).then(res => {
-                    const messageContainer = createEl("div", "", "messageContainer")
+                    if(!inputSection) return
                     if(res){
                         document.querySelector(".titleInput").value = ""
                         document.querySelector(".descriptionInput").value = ""
-                        messageContainer.append(createEl("p", "Post has been created/changed!", "messageText"))
+                        spawnMessage(inputSection, "Post has been created/changed!")
                     }else{
-                        messageContainer.append(createEl("p", "Something went wrong...", "messageText"))
+                        spawnMessage(inputSection, "Invalid enter")
                     }
-                    document.querySelector(".inputSection").append(messageContainer)
-                    setTimeout(() => {messageContainer.remove()}, 5000)
                 })
             })
         }
     })
-
     return inputSection
 }

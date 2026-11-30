@@ -17,7 +17,7 @@ export default tokenData = {
             if(data.accessToken === undefined){
                 return false
             }else{
-                console.log("acces token was refreshed")
+                console.log("access token was refreshed")
                 currentAccessToken = data.accessToken
                 return true
             }

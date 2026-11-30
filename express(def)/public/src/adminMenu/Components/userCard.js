@@ -53,7 +53,6 @@ function createFullUserCard(userInfo){
 function getPost(userInfo, container){
     spawnPosts(userInfo, container, 1, "admin_")
     let post = container.firstElementChild
-    console.log(post)
     if(!post) return 
 
     const postMark = post.querySelector(".postMark")

@@ -3,24 +3,25 @@
     "username": "wra1th",
     "id": "47177440",
     "password": "$2b$10$z/fenhXbZPCAiNFaO1NF5uS2gdEWhzbs9oFbKFV88RQHzEaXymugm",
-    "bio": "12345",
+    "bio": "what if its the end of this project",
     "role": "admin",
     "starredPosts": [
       "267472",
       "346347",
       "707823",
       "131501",
-      "302465"
+      "302465",
+      "125708"
     ],
     "posts": [
       {
         "authorId": "47177440",
-        "title": "hhh",
-        "description": "hhh",
+        "title": "the best post oat",
+        "description": "!!!",
         "date": "2026-11-21 ",
         "author": "wra1th",
         "id": "346347",
-        "stars": 4,
+        "stars": 6,
         "comments": [
           {
             "author": "wra1th",
@@ -39,6 +40,12 @@
             "date": "2026-11-25 ",
             "text": "scammer",
             "id": "621073"
+          },
+          {
+            "author": "newuser",
+            "date": "2026-11-29 ",
+            "text": "blabla",
+            "id": "226853"
           }
         ]
       }
@@ -58,42 +65,62 @@
       "131501",
       "707823",
       "777072",
-      "081222"
+      "081222",
+      "614870",
+      "326861"
     ],
-    "posts": [
-      {
-        "authorId": "33436873",
-        "title": "teest1",
-        "description": "teest1",
-        "date": "2026-11-29 ",
-        "author": "appbreaker",
-        "id": "302465",
-        "stars": 1,
-        "comments": []
-      }
-    ]
+    "posts": []
   },
   {
     "username": "JohnWick",
     "id": "53721755",
-    "password": "$2b$10$jZlgxXAjWyaQsD3gxFzAeuP7eyyYWRqB5LBmMrKqTmYCOmnMtOvPy",
+    "password": "$2b$10$c8oN8206FBYR0zpzNbaxse2mq0hrhtim1MFXXEzH/5hlRZTTt/kz2",
     "bio": "the3rdtry",
     "role": "user",
     "starredPosts": [
       "267472",
       "346347",
-      "712080"
+      "712080",
+      "614870",
+      "326861"
     ],
-    "posts": []
-  },
-  {
-    "username": "appbreaker2",
-    "id": "38712588",
-    "password": "$2b$10$oC0pjHpCe0UqHR.SE1gFeOp9/LZn9yIY7UEMxxJP4CuLMFTC4/Ppa",
-    "bio": "No bio yet...",
-    "role": "user",
-    "starredPosts": [],
-    "posts": []
+    "posts": [
+      {
+        "authorId": "53721755",
+        "title": "Question of the day",
+        "description": "cats or dogs? ",
+        "date": "2026-11-30 ",
+        "author": "JohnWick",
+        "id": "326861",
+        "stars": 3,
+        "comments": [
+          {
+            "author": "appbreaker",
+            "date": "2026-11-30 ",
+            "text": "cats 4ever",
+            "id": "408537"
+          },
+          {
+            "author": "appbreaker2",
+            "date": "2026-11-30 ",
+            "text": "nah, dogs 4ever",
+            "id": "334165"
+          },
+          {
+            "author": "appbreaker3",
+            "date": "2026-11-30 ",
+            "text": "why would you need THAT kinda info? I'm not gonna trust someone like you ",
+            "id": "672471"
+          },
+          {
+            "author": "appbreaker4",
+            "date": "2026-11-30 ",
+            "text": "no",
+            "id": "231874"
+          }
+        ]
+      }
+    ]
   },
   {
     "username": "appbreaker3",
@@ -101,8 +128,70 @@
     "password": "$2b$10$SW2UJ7tBkZ8eY4ju9VcYP./naE.EBXxlzRrZNSOMMRBz.5uHAMMuC",
     "bio": "No bio yet...",
     "role": "user",
-    "starredPosts": [],
-    "posts": []
+    "starredPosts": [
+      "346347",
+      "614870"
+    ],
+    "posts": [
+      {
+        "authorId": "36437745",
+        "title": "???",
+        "description": "wdym by saying that insulting admin would make your account deleted",
+        "date": "2026-11-30 ",
+        "author": "appbreaker3",
+        "id": "614870",
+        "stars": 5,
+        "comments": [
+          {
+            "author": "appbreaker2",
+            "date": "2026-11-30 ",
+            "text": "yeah, my previous account was deleted for absolutely no reason",
+            "id": "183234"
+          },
+          {
+            "author": "appbreaker",
+            "date": "2026-11-30 ",
+            "text": "louder! their moderation team is the worst I've ever seen",
+            "id": "864002"
+          },
+          {
+            "author": "appbreaker4",
+            "date": "2026-11-30 ",
+            "text": "especially that one \"wra1th\" admin, he deletes more then 100 accounts every day",
+            "id": "362861"
+          },
+          {
+            "author": "JohnWick",
+            "date": "2026-11-30 ",
+            "text": "what a beautiful post !",
+            "id": "886048"
+          }
+        ]
+      },
+      {
+        "authorId": "36437745",
+        "title": "appbreakers!",
+        "description": "who th are yall",
+        "date": "2026-11-30 ",
+        "author": "appbreaker3",
+        "id": "740614",
+        "stars": 0,
+        "comments": [
+          {
+            "author": "appbreaker",
+            "date": "2026-11-30 ",
+            "text": "nah bro, who th are YOU",
+            "id": "727710"
+          },
+          {
+            "author": "appbreaker4",
+            "date": "2026-11-30 ",
+            "text": "bro. no.",
+            "id": "637021"
+          }
+        ]
+      }
+    ]
   },
   {
     "username": "wra11tthh",
@@ -123,5 +212,49 @@
       "346347"
     ],
     "posts": []
+  },
+  {
+    "username": "blablablaa",
+    "id": "02142425",
+    "password": "$2b$10$liYG9ydy7MqOTY3dDnI/E.SBLVJA1w.z3Aa4fREDM2oI47wBuz6i2",
+    "bio": "No bio yet...",
+    "role": "user",
+    "starredPosts": [],
+    "posts": []
+  },
+  {
+    "username": "appbreaker2",
+    "id": "42827046",
+    "password": "$2b$10$fIHguSk6q/6.zU4rVgb65OrhtDoCErZcC6FPNVyUKmG5vnjgjR52q",
+    "bio": "No bio yet...",
+    "role": "user",
+    "starredPosts": [
+      "614870",
+      "326861"
+    ],
+    "posts": []
+  },
+  {
+    "username": "appbreaker4",
+    "id": "42812618",
+    "password": "$2b$10$pcpqnSpHcX4yn1X9UjEYSOVXOILfYXy6l74nY1k5MlP5Y9wzfy39W",
+    "bio": "i'm the best one",
+    "role": "user",
+    "starredPosts": [
+      "614870",
+      "148646"
+    ],
+    "posts": [
+      {
+        "authorId": "42812618",
+        "title": "design.",
+        "description": "you should fire your app designer, he failed with his mission",
+        "date": "2026-11-30 ",
+        "author": "appbreaker4",
+        "id": "148646",
+        "stars": 1,
+        "comments": []
+      }
+    ]
   }
 ]
