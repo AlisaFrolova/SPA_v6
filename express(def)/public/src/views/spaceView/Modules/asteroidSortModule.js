@@ -42,7 +42,7 @@ export default function createSortMenu(){
 }  
 
 const filterByRange = (arr) => arr.filter(obj => { return obj.estimated_diameter.meters.estimated_diameter_min >= parseInt(document.querySelector("#Diameter").value) &&
-        obj.close_approach_data[0].miss_distance.lunar >= parseInt(document.querySelector("#LD").value)}) //2
+        obj.close_approach_data[0].miss_distance.lunar >= parseInt(document.querySelector("#LD").value)}) 
 
 function findMinAndMax(type){ 
     const newArr = []

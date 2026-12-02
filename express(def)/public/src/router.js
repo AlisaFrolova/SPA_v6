@@ -81,8 +81,6 @@ function spawnHeaderAndLogoutButton(){
         if(!res) return 
         if(res.isAdmin){
             spawnAdminMenu()
-            const menu = document.querySelector(".adminMenu")
-            if(menu) menu.remove()
         }
     })
 }

@@ -26,9 +26,9 @@ export default function spawnInputBox(func){
                     if(res){
                         document.querySelector(".titleInput").value = ""
                         document.querySelector(".descriptionInput").value = ""
-                        spawnMessage(inputSection, "Post has been created/changed!")
+                        spawnMessage("Post has been created/changed!")
                     }else{
-                        spawnMessage(inputSection, "Invalid enter")
+                        spawnMessage("Invalid enter")
                     }
                 })
             })

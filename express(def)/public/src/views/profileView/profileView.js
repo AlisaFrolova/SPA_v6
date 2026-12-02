@@ -61,7 +61,7 @@ export default function profileView(){
             postMethod({id: id}, "/api/deleteUser").then(res => {
                 if(res){ logout() }
                 else{
-                    spawnMessage(container, "User wasn't deleted")
+                    spawnMessage("User wasn't deleted")
                 }
             })
         })

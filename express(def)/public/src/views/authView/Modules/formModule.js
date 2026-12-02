@@ -47,13 +47,13 @@ export default function spawnForm(){
         if(isLogin){
             login(userData).then(res => {
                 if(!res){      
-                    spawnMessage(form, "Invalid enter")
+                    spawnMessage("Invalid enter")
                 }
             })
         }else{
             register(userData).then(res => {
                 if(!res){ 
-                    spawnMessage(form, "Invalid enter")
+                    spawnMessage("Invalid enter")
                 }
             })
         } 

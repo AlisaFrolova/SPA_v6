@@ -25,7 +25,7 @@ export function createPreviewCard(imgURL, title, description, id, href){
     card.append(textBlock)
     
     const img = createEl("img", "", "previewImg")
-    img.src = imgURL
+    img.src = imgURL //"/images/kernelPanic.jpg"
     card.prepend(img)
 
     card.addEventListener("click", () => {
@@ -114,9 +114,12 @@ export function createInputBlock(type, labelText){
     return inputContainer
 }
 
-export function spawnMessage(container, message){
+export function spawnMessage(message){
+    const prevMessage = document.querySelector(".messageContainer")
+    if(prevMessage) prevMessage.remove()
+
     const messageContainer = createEl("div", "", "messageContainer")
     messageContainer.append(createEl("p", message, "messageText"))
     setTimeout(() => {messageContainer.remove()}, 5000)
-    container.append(messageContainer)
+    document.body.append(messageContainer)
 }

@@ -17,7 +17,7 @@ export default function spawnCards(arr){
     }
 }
 
-function createAsteroidCard(asteroidName, approachDate, diameter, lunarDistance, hazardous, imageSource){ //-I
+function createAsteroidCard(asteroidName, approachDate, diameter, lunarDistance, hazardous, imageSource){
     const card = createEl("div", "", "asteroidCard")
 
     const img = createEl("img", "", "asteroidImage")

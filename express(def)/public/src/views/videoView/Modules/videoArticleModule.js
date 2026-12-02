@@ -16,8 +16,6 @@ function createVideoArticle(videoURL, title, description){
             const videoContainer = createEl("div", "", "videoContainer")
             const video = createEl("video", "", "articleVideo")
             video.setAttribute("controls", "true")
-        //video.play()  video.pause() video.currentTime  video.volume (from 0.0 to 1.0)
-        //video events: play pause timeupdate volumechange ended
 
             const videoSource = createEl("source", "", "videoSource")
             videoSource.type = "video/mp4"

@@ -26,13 +26,13 @@ export default function updatePassSection(){
                 if(res){
                     document.querySelector(".passwordInput").value = ""
                     document.querySelector(".newPasswordInput").value = ""
-                    spawnMessage(section, "Password was updated!")
+                    spawnMessage("Password was updated!")
                 }else{
-                    spawnMessage(section, "Password wasn't updated!")
+                    spawnMessage("Password wasn't updated!")
                 }
             })
         }else{
-            spawnMessage(section, "Invalid")
+            spawnMessage("Invalid")
         }
     })
     inputContainer.append(submitButton)

@@ -194,7 +194,7 @@ app.post("/api/updateUsersPass", authMiddleware, adminMiddleware, async(req,res)
   const isUpdated = await updateUsersPass(userId, req.user.id, newPass)
   if(isUpdated) return res.status(200).json({message: "Users password was updated"})
     else return res.status(400).json({message: "Users password was not updated"})
-})//
+})
 
 async function validationMiddleware(req,res,next){
  const isAdminReq = await isAdmin(req.user.id)

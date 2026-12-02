@@ -1,5 +1,5 @@
 import createAchievementsSection from "./Modules/achievementsModule.js"
-import { createEl } from "../../tools/DOM_tools.js"
+import { createEl, spawnMessage } from "../../tools/DOM_tools.js"
 import { getUser, getMethod } from "../../tools/API_tools.js"
 
 export default function homeView(){
@@ -34,10 +34,7 @@ export default function homeView(){
         if(!userId) return
         
         getUser(userId.id).then(res => {
-            const messageBlock = createEl("div", "", "messageBlock")
-            messageBlock.append(createEl("p", `Hello, ${res.username}`, "accent"))
-            document.body.append(messageBlock)
-            setTimeout(() => {messageBlock.remove()}, 2800) 
+            spawnMessage(`Hello, ${res.username}`)
         })
                
     })

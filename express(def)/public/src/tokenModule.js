@@ -4,7 +4,6 @@ let tokenData
 export default tokenData = {
     setAccessToken(accessToken){
         currentAccessToken = accessToken
-        //console.log(currentAccessToken)
     },
     getAccessToken(){
         return currentAccessToken

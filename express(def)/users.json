@@ -21,7 +21,7 @@
         "date": "2026-11-21 ",
         "author": "wra1th",
         "id": "346347",
-        "stars": 6,
+        "stars": 7,
         "comments": [
           {
             "author": "wra1th",
@@ -46,6 +46,12 @@
             "date": "2026-11-29 ",
             "text": "blabla",
             "id": "226853"
+          },
+          {
+            "author": "wra11tth",
+            "date": "2026-12-02 ",
+            "text": "hello",
+            "id": "414656"
           }
         ]
       }
@@ -203,17 +209,6 @@
     "posts": []
   },
   {
-    "username": "blablabla",
-    "id": "21683600",
-    "password": "$2b$10$h6oOHDJnRZ52AIcXNH8ALu3CIWjS0TewQvVUwpr9MYO5kfGzMbdNW",
-    "bio": "------",
-    "role": "user",
-    "starredPosts": [
-      "346347"
-    ],
-    "posts": []
-  },
-  {
     "username": "blablablaa",
     "id": "02142425",
     "password": "$2b$10$liYG9ydy7MqOTY3dDnI/E.SBLVJA1w.z3Aa4fREDM2oI47wBuz6i2",
@@ -244,17 +239,6 @@
       "614870",
       "148646"
     ],
-    "posts": [
-      {
-        "authorId": "42812618",
-        "title": "design.",
-        "description": "you should fire your app designer, he failed with his mission",
-        "date": "2026-11-30 ",
-        "author": "appbreaker4",
-        "id": "148646",
-        "stars": 1,
-        "comments": []
-      }
-    ]
+    "posts": []
   }
 ]

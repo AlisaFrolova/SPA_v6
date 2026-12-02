@@ -62,7 +62,7 @@ export function spawnUpdateAndDeleteButtons(postID, postCard){
                 if(res){
                     postCard.remove()
                 }else{
-                    spawnMessage(postCard, "Post wasn't deleted")
+                    spawnMessage("Post wasn't deleted")
                 }
             })
         })

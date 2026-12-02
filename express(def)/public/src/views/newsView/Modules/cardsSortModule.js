@@ -7,8 +7,6 @@ export default function spawnSortMenu(cardsContainer){
 
     sortMenu.append(createEl("h2", "Sort by Date", "text"))
 
-    //sortMenu.append(createInputBlock("date", "date", "Date: "))//for what the actual hell i needed date input. sort works as newest - oldest 
-
     const sortContainer = createEl("div", "", "newsSortContainer")
 
     let isSortedByNewest = true
@@ -18,6 +16,8 @@ export default function spawnSortMenu(cardsContainer){
         if(!isSortedByNewest){
             changeNewsArticles()
             isSortedByNewest = true
+            cardsContainer.innerHTML = ""
+            spawnNewsCards(cardsContainer)
         }
     })
     sortContainer.append(sortByNewest)
@@ -27,19 +27,13 @@ export default function spawnSortMenu(cardsContainer){
         if(isSortedByNewest){
             changeNewsArticles()
             isSortedByNewest = false
+            cardsContainer.innerHTML = ""
+            spawnNewsCards(cardsContainer)
         }
     })
     sortContainer.append(sortByOldest)
 
     sortMenu.append(sortContainer)
-
-    const confirmButton = createEl("button", "Apply", "button")
-    confirmButton.addEventListener("click", ()=>{
-        cardsContainer.innerHTML = ""
-        spawnNewsCards(cardsContainer)
-    })
-
-    sortMenu.append(confirmButton)
 
     return sortMenu
 }

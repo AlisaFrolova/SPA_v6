@@ -3,6 +3,8 @@ import spawnInfoContainer from "./Modules/spawnInfo.js"
 
 export default function spawnAdminMenu(){
     const button = createEl("button", "Admin", "adminMenuButton")
+    const menu = document.querySelector(".adminMenu")
+    if(menu) menu.remove() //^^
     const section = createEl("section", "", "adminMenu")
     button.addEventListener("click", () => {
         document.body.append(section)

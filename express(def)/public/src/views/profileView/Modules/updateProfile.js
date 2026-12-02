@@ -25,9 +25,9 @@ export default function updateProfileSection(){
             if(res){
                 document.querySelector(".usernameInput").value = ""
                 document.querySelector(".bioInput").value = ""
-                spawnMessage(section, "User was updated!")
+                spawnMessage("User was updated!")
             }else{
-                spawnMessage(section, "User wasn't updated!")
+                spawnMessage("User wasn't updated!")
             }
         })
  })
