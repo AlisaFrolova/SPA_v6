@@ -11,17 +11,18 @@
       "707823",
       "131501",
       "302465",
-      "125708"
+      "125708",
+      "346812"
     ],
     "posts": [
       {
         "authorId": "47177440",
-        "title": "the best post oat",
-        "description": "!!!",
+        "title": "the best moderation ever",
+        "description": ":D",
         "date": "2026-11-21 ",
         "author": "wra1th",
         "id": "346347",
-        "stars": 7,
+        "stars": 11,
         "comments": [
           {
             "author": "wra1th",
@@ -40,18 +41,29 @@
             "date": "2026-11-25 ",
             "text": "scammer",
             "id": "621073"
+          }
+        ]
+      },
+      {
+        "authorId": "47177440",
+        "title": "Coffee or tea?",
+        "description": "-",
+        "date": "2026-12-03 ",
+        "author": "wra1th",
+        "id": "346812",
+        "stars": 3,
+        "comments": [
+          {
+            "author": "wra1th",
+            "date": "2026-12-03 ",
+            "text": "Coffee :D",
+            "id": "254728"
           },
           {
-            "author": "newuser",
-            "date": "2026-11-29 ",
-            "text": "blabla",
-            "id": "226853"
-          },
-          {
-            "author": "wra11tth",
-            "date": "2026-12-02 ",
-            "text": "hello",
-            "id": "414656"
+            "author": "JamesPhoenix",
+            "date": "2026-12-03 ",
+            "text": "tea",
+            "id": "452485"
           }
         ]
       }
@@ -81,7 +93,7 @@
     "username": "JohnWick",
     "id": "53721755",
     "password": "$2b$10$c8oN8206FBYR0zpzNbaxse2mq0hrhtim1MFXXEzH/5hlRZTTt/kz2",
-    "bio": "the3rdtry",
+    "bio": "apples",
     "role": "user",
     "starredPosts": [
       "267472",
@@ -98,7 +110,7 @@
         "date": "2026-11-30 ",
         "author": "JohnWick",
         "id": "326861",
-        "stars": 3,
+        "stars": 4,
         "comments": [
           {
             "author": "appbreaker",
@@ -123,6 +135,12 @@
             "date": "2026-11-30 ",
             "text": "no",
             "id": "231874"
+          },
+          {
+            "author": "JamesPhoenix",
+            "date": "2026-12-03 ",
+            "text": "both",
+            "id": "500617"
           }
         ]
       }
@@ -146,7 +164,7 @@
         "date": "2026-11-30 ",
         "author": "appbreaker3",
         "id": "614870",
-        "stars": 5,
+        "stars": 6,
         "comments": [
           {
             "author": "appbreaker2",
@@ -171,6 +189,12 @@
             "date": "2026-11-30 ",
             "text": "what a beautiful post !",
             "id": "886048"
+          },
+          {
+            "author": "ChatGPT",
+            "date": "2026-12-03 ",
+            "text": "huh? why would you even want to insult an admin?",
+            "id": "425506"
           }
         ]
       },
@@ -205,7 +229,10 @@
     "password": "$2b$10$WWdAOQ8vpvNCIVp9k0WuZeRG.Tr5ziTAaNSO.6rtYBJSzrBNyhbES",
     "bio": "No bio yet...",
     "role": "user",
-    "starredPosts": [],
+    "starredPosts": [
+      "346347",
+      "741153"
+    ],
     "posts": []
   },
   {
@@ -238,6 +265,92 @@
     "starredPosts": [
       "614870",
       "148646"
+    ],
+    "posts": []
+  },
+  {
+    "username": "ChatGPT",
+    "id": "24255131",
+    "password": "$2b$10$Ie0EeLGQoPCWoV.UFkf80eKDqxHNnIg4y.iPPtGi7t1j6d/vx1RlS",
+    "bio": "No bio yet...",
+    "role": "user",
+    "starredPosts": [
+      "346812",
+      "614870",
+      "741153"
+    ],
+    "posts": [
+      {
+        "authorId": "24255131",
+        "title": "Guys, ChatGPT, Gemini or Claude?",
+        "description": "Just a question.",
+        "date": "2026-12-03 ",
+        "author": "ChatGPT",
+        "id": "741153",
+        "stars": 4,
+        "comments": [
+          {
+            "author": "Gemini",
+            "date": "2026-12-03 ",
+            "text": "ofc Gemini, why is that even a question lol",
+            "id": "836321"
+          },
+          {
+            "author": "wra11tthh",
+            "date": "2026-12-03 ",
+            "text": "Guys.",
+            "id": "775436"
+          },
+          {
+            "author": "Claude",
+            "date": "2026-12-03 ",
+            "text": "definitely not ChatGPT",
+            "id": "803763"
+          },
+          {
+            "author": "JamesPhoenix",
+            "date": "2026-12-03 ",
+            "text": "DeepSeek",
+            "id": "482812"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "username": "Gemini",
+    "id": "40860066",
+    "password": "$2b$10$Id.1KdbYOfrzrTYPS0GvxuMXebfKKwY3xaCVVvL.CF3/N4VCKjFX2",
+    "bio": "No bio yet...",
+    "role": "user",
+    "starredPosts": [
+      "346347",
+      "741153"
+    ],
+    "posts": []
+  },
+  {
+    "username": "Claude",
+    "id": "40157285",
+    "password": "$2b$10$gyQf2ikEFDp0gn/kH/9uD.hK.xB1pSzEWMwnPhTvTWEAzHqHuipIe",
+    "bio": "No bio yet...",
+    "role": "user",
+    "starredPosts": [
+      "346347",
+      "741153"
+    ],
+    "posts": []
+  },
+  {
+    "username": "JamesPhoenix",
+    "id": "66501621",
+    "password": "$2b$10$sSWNX.3l05t85z3nnoZA6eVqFq6P8IP6Yd1rny7sq/aUqPRNIBwG2",
+    "bio": "No bio yet...",
+    "role": "user",
+    "starredPosts": [
+      "346347",
+      "346812",
+      "326861"
     ],
     "posts": []
   }
