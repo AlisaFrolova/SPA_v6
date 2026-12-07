@@ -110,7 +110,7 @@
     width: 100%;
     height: 20vh;
     display:flex;
-    gap: 5vw;
+    gap: 20px;
     justify-content: space-around;
     align-items: center;
     background-color: #0d1117;  
@@ -128,7 +128,7 @@
     width: 70%;
     height: 50%;
     display: flex;
-    gap: 24px;
+    gap: 20px;
     justify-content: center;
     align-items: center; 
 }
@@ -203,7 +203,6 @@
 }
 .headerLetter{
     color:#2E3A92;
-    font-size: 6rem;
     position: relative;
     z-index: 20;
 }
@@ -218,7 +217,7 @@
     text-align: center;
     font-size: 1.5rem;
     display: flex;
-    gap: 24px;
+    gap: 20px;
     justify-content: center;
 }
 .innerInfoBlocks, .specialCard{
@@ -281,7 +280,7 @@
     align-items: center;
     flex-wrap: wrap;
     justify-content: space-around;
-    gap: 24px;
+    gap: 20px;
     width: 100vw;
     padding: 40px;
     background-position: center;
@@ -945,4 +944,105 @@
     gap: 10px;
     width: 100%;
     padding: 15px;
+}
+
+
+/* padding NF and NS */
+
+
+@media screen and (max-width: 768px){
+    *, .button, .linkBlock, .asteroidCard > p, .hazardousAsteroid, .safeAsteroid, .sortLabel, .previewCard, .navButton, .currentPage, .postInfoContainer{
+        font-size: 0.9rem;
+    }
+    .accent, .loadingText, .message, .messageContainer, .profileInfoContainer{
+        font-size: 2.3rem;
+    }
+    .text, .link, .postLink, .articleNewsText, .inputContainer input, .videoDescription, .postMark, .userCard, .userInfoContainer{
+        font-size: 1.1rem;
+    }
+    .mainNav > a, .infoContainer, .asteroidCard > .accent, .previewText .link, .inputContainer, .searchInput, .postTitle, .errorText, .postDescription, .starButton, .commentsInput, .comment, .commentMainText, .commentText, .profileText, .bioText{
+        font-size: 1.3rem;
+    }
+    .inputDateContainer, .previewText > h2, .searchLabel, .usernameText{
+        font-size: 1.9rem;
+    }
+    .header, .headerContainer > h2, .headerContainer > h2 > b, .APODSection > p{
+        font-size: 3.1rem;
+    }
+    .commentDate, .profile > .idText, .profileInfoContainer .idText{
+        font-size: 0.7rem;
+    }
+
+    .asteroidPreview, .asteroidSortContainer, .innerAsteroidContainer, .profileSection{
+        gap: 33px;
+    }
+    .section, .article, #app > .mainHeader, .header, .footer, .mainNav, .infoContainer, .asteroidContainer, .asteroidSortMenu, .sortContainer, .infoArticleContainer, .previewCard, .previewCardsContainer, .form, .inputContainer, .videoArticle, .searchBox, .postsContainer, .post, .commentsSection, .commentsContainer, .profileInfoContainer, .buttonsContainer{
+        gap: 15px;
+    }
+    .innerInfoBlocks, .specialCard, .inputDateContainer, .previewText, .formContainer, .buttonContainer, .navContainer, .admin_navContainer, .postInfoContainer, .inputSection, .postContainer, .comment, .profile, .adminMenu, .userButtonsContainer{
+        gap: 8px;
+    }
+    .asteroidCard, .newsSortContainer, .userCard, .userInfoContainer{
+        gap: 1.67px;
+    }
+
+    .section, .article, .previewCard, .profileSection, .communitySection > .sortContainer, .asteroidPreview, .searchBox, .postDescription, .inputSection, .commentMainText, .userCard, .userInfoContainer, .userButtonsContainer{
+        padding: 10px;
+    }
+    #app > .footer, .headerContainer > h2, .asteroidContainer, .asteroidPreviewContainer, .asteroidSortMenu, .formContainer, .form, .videoArticle, .postsContainer, .post, .fullPost, .postContainer, .commentsSection, .comment, .profile{
+        padding: 25px;
+    }
+    .achievements{
+        padding: 48px 20px;
+    }
+    .innerInfoBlocks, .specialCard{
+        padding: 20px 18px;
+    }
+}
+
+@media screen and (max-width: 360px){
+    *, .button, .linkBlock, .asteroidCard > p, .hazardousAsteroid, .safeAsteroid, .sortLabel, .previewCard, .navButton, .currentPage, .postInfoContainer{
+        font-size: 0.8rem;
+    }
+    .accent, .loadingText, .message, .messageContainer, .profileInfoContainer{
+        font-size: 1.9rem;
+    }
+    .text, .link, .postLink, .articleNewsText, .inputContainer input, .videoDescription, .postMark, .userCard, .userInfoContainer{
+        font-size: 0.9rem;
+    }
+    .mainNav > a, .infoContainer, .asteroidCard > .accent, .previewText .link, .inputContainer, .searchInput, .postTitle, .errorText, .postDescription, .starButton, .commentsInput, .comment, .commentMainText, .commentText, .profileText, .bioText{
+        font-size: 1.1rem;
+    }
+    .inputDateContainer, .previewText > h2, .searchLabel, .usernameText{
+        font-size: 1.5rem;
+    }
+    .header, .headerContainer > h2, .headerContainer > h2 > b, .APODSection > p{
+        font-size: 2.6rem;
+    }
+    .commentDate, .profile > .idText, .profileInfoContainer .idText{
+        font-size: 0.6rem;
+    }
+
+    .asteroidPreview, .asteroidSortContainer, .innerAsteroidContainer, .profileSection{
+        gap: 24px;
+    }
+    .section, .article, #app > .mainHeader, .header, .footer, .mainNav, .infoContainer, .asteroidContainer, .asteroidSortMenu, .sortContainer, .infoArticleContainer, .previewCard, .previewCardsContainer, .form, .inputContainer, .videoArticle, .searchBox, .postsContainer, .post, .commentsSection, .commentsContainer, .profileInfoContainer, .buttonsContainer{
+        gap:10px;
+    }
+    .innerInfoBlocks, .specialCard, .inputDateContainer, .previewText, .formContainer, .buttonContainer, .navContainer, .admin_navContainer, .postInfoContainer, .inputSection, .postContainer, .comment, .profile, .adminMenu, .userButtonsContainer{
+        gap: 4px;
+    }
+
+    .section, .article, .previewCard, .profileSection, .communitySection > .sortContainer, .asteroidPreview, .searchBox, .postDescription, .inputSection, .commentMainText, .userCard, .userInfoContainer, .userButtonsContainer{
+        padding: 5px;
+    }
+    #app > .footer, .headerContainer > h2, .asteroidContainer, .asteroidPreviewContainer, .asteroidSortMenu, .formContainer, .form, .videoArticle, .postsContainer, .post, .fullPost, .postContainer, .commentsSection, .comment, .profile{
+        padding: 15px;
+    }
+    .achievements{
+        padding: 24px 10px;
+    }
+    .innerInfoBlocks, .specialCard{
+        padding: 10px 9px;
+    }
 }

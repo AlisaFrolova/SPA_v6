@@ -1,4 +1,3 @@
-
 export function createEl(tag, text, className){
     const el = document.createElement(tag)
     el.classList.add(className)
@@ -25,8 +24,12 @@ export function createPreviewCard(imgURL, title, description, id, href){
     card.append(textBlock)
     
     const img = createEl("img", "", "previewImg")
-    img.src = imgURL //"/images/kernelPanic.jpg"
+    img.src = imgURL 
     card.prepend(img)
+
+    img.addEventListener("error", () =>{
+        img.src = "/images/kernelPanic.jpg"
+    })
 
     card.addEventListener("click", () => {
         localStorage.setItem("articleID", id)

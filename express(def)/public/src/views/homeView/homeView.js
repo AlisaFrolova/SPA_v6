@@ -23,7 +23,7 @@ export default function homeView(){
         
     const videoSource = createEl("source", "", "source")
     videoSource.type = "video/mp4"
-    videoSource.src = "https://images-assets.nasa.gov/video/A Future in Orbit/A Future in Orbit~orig.mp4"
+    //videoSource.src = "https://images-assets.nasa.gov/video/A Future in Orbit/A Future in Orbit~orig.mp4"
     backgroundVideo.append(videoSource)
 
     headerContainer.append(backgroundVideo)

@@ -13,6 +13,7 @@ export default function spawnSortMenu(cardsContainer){
 
     const sortByNewest = createInputBlock("radio", "sortByDate", "Newest")
     sortByNewest.addEventListener("click", () => {
+        console.log(sortByNewest.checked)
         if(!isSortedByNewest){
             changeNewsArticles()
             isSortedByNewest = true
